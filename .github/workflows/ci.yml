@@ -9,7 +9,7 @@ jobs:
     name: Build, test and simulate (host)
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Configure
         run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DFOC_WERROR=ON
@@ -26,7 +26,7 @@ jobs:
           ./build/focsim --motor gimbal --outdir out | tee out/gimbal_summary.txt
           ./build/focsim --motor drone --outdir out | tee out/drone_summary.txt
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
 
@@ -36,7 +36,7 @@ jobs:
           python tools/plot.py out out/img --motor gimbal
           python tools/plot.py out out/img --motor drone
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: simulation-results
           path: out/
@@ -45,7 +45,7 @@ jobs:
     name: Tests with address/undefined-behaviour sanitizers
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Configure
         run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Debug -DFOC_SANITIZE=ON -DFOC_WERROR=ON
       - name: Build
@@ -57,7 +57,7 @@ jobs:
     name: Cross-compile for STM32F4 (Cortex-M4F)
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Install ARM toolchain
         run: sudo apt-get update && sudo apt-get install -y gcc-arm-none-eabi
       - name: Configure
